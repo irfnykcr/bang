@@ -1,0 +1,6 @@
+package.sh
+*.zip
+*.xpi
+web-ext-artifacts/
+.git/
+.gitignore

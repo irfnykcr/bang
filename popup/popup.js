@@ -4,7 +4,8 @@ const supportedEnginesEl = document.getElementById('supported-engines')
 if (typeof supportedEngines !== 'undefined') {
   supportedEnginesEl.textContent = supportedEngines.join(', ')
 } else {
-  supportedEnginesEl.innerHTML = '<span style="color:red">Error loading configuration.</span>'
+  supportedEnginesEl.textContent = 'Error loading configuration.'
+  supportedEnginesEl.style.color = 'red'
 }
 
 if (typeof bangs !== 'undefined') {
@@ -13,14 +14,21 @@ if (typeof bangs !== 'undefined') {
     div.className = 'bang-item'
     div.title = bang.url // hover shows the url
     
-    const nameHtml = bang.name ? `<span class="name">${bang.name}</span>` : ''
+    const triggerSpan = document.createElement('span')
+    triggerSpan.className = 'trigger'
+    triggerSpan.textContent = bang.trigger
+    div.appendChild(triggerSpan)
+
+    if (bang.name) {
+      const nameSpan = document.createElement('span')
+      nameSpan.className = 'name'
+      nameSpan.textContent = bang.name
+      div.appendChild(nameSpan)
+    }
     
-    div.innerHTML = `
-      <span class="trigger">${bang.trigger}</span>
-      ${nameHtml}
-    `
     banglistEl.appendChild(div)
   })
 } else {
-  banglistEl.innerHTML = '<div style="color:red">Error loading configuration.</div>'
+  banglistEl.textContent = 'Error loading configuration.'
+  banglistEl.style.color = 'red'
 }
