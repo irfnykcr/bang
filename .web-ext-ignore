@@ -1,6 +1,4 @@
-package.sh
-*.zip
-*.xpi
 web-ext-artifacts/
+.amo-upload-uuid
 .git/
 .gitignore
